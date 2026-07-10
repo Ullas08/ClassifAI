@@ -1,10 +1,10 @@
-# ♻️ ClassifAI - AI-Powered Garbage Classifier
+# ClassifAI - AI-Powered Garbage Classifier
 
 ClassifAI is an intelligent, deep-learning-powered waste classification application designed to identify different types of garbage and raise ecological awareness by displaying their associated carbon footprint and mapping them to the UN's Sustainable Development Goals (SDGs).
 
 ---
 
-## 🚀 Features
+## Features
 
 - **Deep Learning Classifier**: Leverages a pre-trained model built on **MobileNetV2** to classify waste into six classes:
   - `cardboard`
@@ -25,7 +25,7 @@ ClassifAI is an intelligent, deep-learning-powered waste classification applicat
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Garbage-Classifier/
@@ -48,7 +48,7 @@ Garbage-Classifier/
 
 ---
 
-## 🛠️ Installation & Setup
+## Installation & Setup
 
 ### 1. Prerequisite
 Ensure you have Python 3.8+ installed on your system.
@@ -83,7 +83,7 @@ streamlit run src/inference/app.py
 
 ---
 
-## 📊 SDG & Environmental Impact Reference
+## SDG & Environmental Impact Reference
 
 | Waste Class | Associated SDGs | Key Ecological Insight |
 | :--- | :--- | :--- |
@@ -96,5 +96,5 @@ streamlit run src/inference/app.py
 
 ---
 
-## 📝 License
+## License
 This project is open-source. Feel free to contribute or adapt it for local community recycling projects!

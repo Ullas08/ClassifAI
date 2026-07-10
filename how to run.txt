@@ -1,0 +1,5 @@
+# 1. Install the requirements (if not already installed)
+pip install -r requirements.txt
+
+# 2. Run the final app
+streamlit run app.py

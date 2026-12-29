@@ -56,6 +56,8 @@ python -m src.models.train
 Training writes a model artifact to `artifacts/models/garbage_classifier.h5`. Preserve the existing artifact before retraining if it is needed for comparison. The new preprocessing module has not been executed against the original training dataset in this documentation update.
 
 ## 6. Results and environmental interpretation
+The [LinkedIn project media](https://www.linkedin.com/in/ullast/details/projects/) shows the application's initial upload interface, rendered locally after loading the saved model with `compile=False` for inference compatibility. It is not a classification test or measured accuracy result.
+
 The application source implements a six-class prediction interface, image upload, confidence display and SDG mapping. No independent held-out test results, confusion matrix, training history or validated accuracy figure are currently documented in this repository. The displayed confidence score is not a measured model accuracy.
 
 | Predicted category | SDGs shown in the app |
@@ -87,7 +89,9 @@ The environmental impact estimates displayed in the app are illustrative, not pr
 | `src/inference/app.py` | Streamlit inference interface |
 | `requirements.txt` | Dependencies |
 
-## 9. References
+## 9. References and contribution history
+
+Original collaborative contribution records are preserved in the [archived Git history](https://github.com/Ullas08/ClassifAI/tree/archive/original-history-2026-12-29). The current main branch is a consolidated project snapshot; it should not be interpreted as evidence of sole authorship.
 - [MobileNetV2 (Keras documentation)](https://keras.io/api/applications/mobilenet/)
 - [United Nations Sustainable Development Goals](https://sdgs.un.org/goals)
 

@@ -184,9 +184,22 @@ IMPACT_MAPPING = {
 # --------------------------------------------------
 # LOAD MODEL
 # --------------------------------------------------
+class LegacyDepthwiseConv2D(tf.keras.layers.DepthwiseConv2D):
+    """Load historical H5 configs that include the redundant groups=1 field."""
+    @classmethod
+    def from_config(cls, config):
+        config = dict(config)
+        if config.get("groups") == 1:
+            config.pop("groups")
+        return super().from_config(config)
+
+
 @st.cache_resource
 def load_model():
-    return tf.keras.models.load_model(MODEL_PATH, compile=False)
+    return tf.keras.models.load_model(
+        MODEL_PATH, compile=False,
+        custom_objects={"DepthwiseConv2D": LegacyDepthwiseConv2D},
+    )
 
 model = load_model()
 

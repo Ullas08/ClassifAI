@@ -1,5 +1,7 @@
-# 1. Install the requirements (if not already installed)
-pip install -r requirements.txt
+ClassifAI — local inference
 
-# 2. Run the final app
-streamlit run app.py
+From the repository root:
+  pip install -r requirements.txt
+  streamlit run src/inference/app.py
+
+See README.md for environment setup, training instructions, model provenance and limitations.

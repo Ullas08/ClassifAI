@@ -1,1 +1,94 @@
-# ClassifAI
+# ClassifAI — AI-Powered Garbage Classifier
+
+## 1. Problem statement
+Manual waste sorting can be confusing, and inaccurate sorting makes recycling more difficult. ClassifAI explores how image classification and environmental education can help users identify common waste categories and understand relevant sustainability concepts.
+
+## 2. Dataset and objective
+The application classifies uploaded RGB images into six categories: cardboard, glass, metal, paper, plastic and trash. It uses a MobileNetV2-based model and maps predicted categories to relevant United Nations Sustainable Development Goals (SDGs). The original training dataset and its provenance are not included in this repository; classification quality cannot be inferred from individual confidence scores.
+
+## 3. Methodology
+1. Upload a JPG, JPEG or PNG image through the Streamlit interface.
+2. Resize the RGB image to 224 × 224 pixels and apply MobileNetV2 input preprocessing.
+3. Run the saved classifier and identify the class with the highest predicted score.
+4. Display the class, model confidence, associated SDG icons and illustrative environmental impact information.
+
+The training code builds a MobileNetV2 transfer-learning classifier with global average pooling, a dense layer, dropout and a six-class softmax head. The supplied training code keeps the backbone frozen; true fine-tuning is a future improvement.
+
+## 4. Technologies
+Python, TensorFlow/Keras, MobileNetV2, NumPy, Pillow and Streamlit.
+
+## 5. Implementation and reproducibility
+
+### Run inference locally
+
+```bash
+git clone https://github.com/Ullas08/ClassifAI.git
+cd ClassifAI
+python -m venv .venv
+# Linux / macOS
+source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run src/inference/app.py
+```
+
+The inference application expects `artifacts/models/garbage_classifier.h5` and SDG images under `assets/sdg/`.
+
+### Training from a supplied dataset
+The preprocessing module loads an image dataset with a reproducible 80/20 split and the same six-class order and normalization used by inference. Supply your own legally authorized dataset with one subdirectory per class:
+
+```text
+data/
+  cardboard/
+  glass/
+  metal/
+  paper/
+  plastic/
+  trash/
+```
+
+Set the optional environment variable `CLASSIFAI_DATASET_DIR` to a different dataset location. To train from the repository root, run:
+
+```bash
+python -m src.models.train
+```
+
+Training writes a model artifact to `artifacts/models/garbage_classifier.h5`. Preserve the existing artifact before retraining if it is needed for comparison. The new preprocessing module has not been executed against the original training dataset in this documentation update.
+
+## 6. Results and environmental interpretation
+The application source implements a six-class prediction interface, image upload, confidence display and SDG mapping. No independent held-out test results, confusion matrix, training history or validated accuracy figure are currently documented in this repository. The displayed confidence score is not a measured model accuracy.
+
+| Predicted category | SDGs shown in the app |
+| --- | --- |
+| Cardboard | 12, 15 |
+| Glass | 12, 13 |
+| Metal | 7, 12, 13 |
+| Paper | 12, 13, 15 |
+| Plastic | 6, 12, 14 |
+| Trash | 7, 12 |
+
+The environmental impact estimates displayed in the app are illustrative, not project-measured emissions. They should be paired with traceable life-cycle assessment sources before being used for quantitative conclusions.
+
+## 7. Limitations and next steps
+- Document dataset source, license, class counts, split strategy and model artifact provenance.
+- Evaluate on held-out images and report per-class precision, recall, F1, confusion matrix and accuracy.
+- Test real-world variability in lighting, backgrounds and mixed-material waste; include an uncertainty or unknown-category option.
+- Cite reliable environmental-impact sources and account for differences by material and location.
+- Add automated inference tests and a recorded demonstration after successfully running the application.
+
+## 8. Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `artifacts/models/` | Trained classifier artifact |
+| `assets/sdg/` | SDG icon assets |
+| `src/data/preprocess.py` | Dataset loading and image preparation |
+| `src/models/train.py` | Model definition and training |
+| `src/inference/app.py` | Streamlit inference interface |
+| `requirements.txt` | Dependencies |
+
+## 9. References
+- [MobileNetV2 (Keras documentation)](https://keras.io/api/applications/mobilenet/)
+- [United Nations Sustainable Development Goals](https://sdgs.un.org/goals)
+
+License: no explicit license file was identified in this repository. Confirm usage and redistribution rights before reusing code, data or model artifacts.

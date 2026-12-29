@@ -56,7 +56,7 @@ python -m src.models.train
 Training writes a model artifact to `artifacts/models/garbage_classifier.h5`. Preserve the existing artifact before retraining if it is needed for comparison. The new preprocessing module has not been executed against the original training dataset in this documentation update.
 
 ## 6. Results and environmental interpretation
-The [LinkedIn project media](https://www.linkedin.com/in/ullast/details/projects/) shows the application's initial upload interface, rendered locally after loading the saved model with `compile=False` for inference compatibility. It is not a classification test or measured accuracy result.
+The [LinkedIn project media](https://www.linkedin.com/in/ullast/details/projects/) shows the application's initial upload interface, rendered locally using compatibility handling for the saved H5 model. It is not a classification test or measured accuracy result.
 
 The application source implements a six-class prediction interface, image upload, confidence display and SDG mapping. No independent held-out test results, confusion matrix, training history or validated accuracy figure are currently documented in this repository. The displayed confidence score is not a measured model accuracy.
 
@@ -70,6 +70,13 @@ The application source implements a six-class prediction interface, image upload
 | Trash | 7, 12 |
 
 The environmental impact estimates displayed in the app are illustrative, not project-measured emissions. They should be paired with traceable life-cycle assessment sources before being used for quantitative conclusions.
+
+### Local functional verification (29 December 2026)
+The saved H5 artifact was loaded using a compatibility layer for historical depthwise-convolution configuration and `compile=False`. No model weights were changed.
+
+Run `python smoke_test.py` from the repository root. The Streamlit app startup and saved model loading passed; four deterministic synthetic RGB inputs returned six finite, normalized scores each. Tested with Python 3.12, TensorFlow CPU 2.16.1, Keras 3.16.0, NumPy 1.26.4 and Streamlit 1.60.0.
+
+This is a functional inference smoke test, not classification accuracy. A documented, independently labeled dataset is still needed to measure accuracy, precision, recall and F1.
 
 ## 7. Limitations and next steps
 - Document dataset source, license, class counts, split strategy and model artifact provenance.

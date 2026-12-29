@@ -1,5 +1,9 @@
 # ClassifAI — AI-Powered Garbage Classifier
 
+> Six-class image classification | MobileNetV2 · TensorFlow · Streamlit
+
+**Verified evidence:** application startup and four synthetic inference inputs passed. Independent labeled-test accuracy is not available.
+
 ## 1. Problem statement
 Manual waste sorting can be confusing, and inaccurate sorting makes recycling more difficult. ClassifAI explores how image classification and environmental education can help users identify common waste categories and understand relevant sustainability concepts.
 
@@ -13,6 +17,17 @@ The application classifies uploaded RGB images into six categories: cardboard, g
 4. Display the class, model confidence, associated SDG icons and illustrative environmental impact information.
 
 The training code builds a MobileNetV2 transfer-learning classifier with global average pooling, a dense layer, dropout and a six-class softmax head. The supplied training code keeps the backbone frozen; true fine-tuning is a future improvement.
+
+### Project workflow
+
+```mermaid
+flowchart LR
+    A["Upload waste image"] --> B["Resize and normalize"]
+    B --> C["Saved MobileNetV2 classifier"]
+    C --> D["Six class scores"]
+    D --> E["Category and confidence"]
+    E --> F["SDG and illustrative impact information"]
+```
 
 ## 4. Technologies
 Python, TensorFlow/Keras, MobileNetV2, NumPy, Pillow and Streamlit.

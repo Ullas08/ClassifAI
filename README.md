@@ -86,6 +86,12 @@ The application source implements a six-class prediction interface, image upload
 
 The environmental impact estimates displayed in the app are illustrative, not project-measured emissions. They should be paired with traceable life-cycle assessment sources before being used for quantitative conclusions.
 
+### Application screenshot
+
+<img src="docs/screenshots/ClassifAI_Application.png" alt="ClassifAI initial image upload interface" width="800">
+
+*Initial upload screen from the locally run application; no classification result is shown.*
+
 ### Local functional verification (29 December 2026)
 The saved H5 artifact was loaded using a compatibility layer for historical depthwise-convolution configuration and `compile=False`. No model weights were changed.
 

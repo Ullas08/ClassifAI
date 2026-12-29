@@ -1,100 +1,94 @@
-# ClassifAI - AI-Powered Garbage Classifier
+# ClassifAI — AI-Powered Garbage Classifier
 
-ClassifAI is an intelligent, deep-learning-powered waste classification application designed to identify different types of garbage and raise ecological awareness by displaying their associated carbon footprint and mapping them to the UN's Sustainable Development Goals (SDGs).
+## 1. Problem statement
+Manual waste sorting can be confusing, and inaccurate sorting makes recycling more difficult. ClassifAI explores how image classification and environmental education can help users identify common waste categories and understand relevant sustainability concepts.
 
----
+## 2. Dataset and objective
+The application classifies uploaded RGB images into six categories: cardboard, glass, metal, paper, plastic and trash. It uses a MobileNetV2-based model and maps predicted categories to relevant United Nations Sustainable Development Goals (SDGs). The original training dataset and its provenance are not included in this repository; classification quality cannot be inferred from individual confidence scores.
 
-## Features
+## 3. Methodology
+1. Upload a JPG, JPEG or PNG image through the Streamlit interface.
+2. Resize the RGB image to 224 × 224 pixels and apply MobileNetV2 input preprocessing.
+3. Run the saved classifier and identify the class with the highest predicted score.
+4. Display the class, model confidence, associated SDG icons and illustrative environmental impact information.
 
-- **Deep Learning Classifier**: Leverages a pre-trained model built on **MobileNetV2** to classify waste into six classes:
-  - `cardboard`
-  - `glass`
-  - `metal`
-  - `paper`
-  - `plastic`
-  - `trash`
-- **Carbon Footprint Insights**: Educates users about the carbon footprint difference between virgin materials and recycled materials for each specific garbage category.
-- **SDG Mapping**: Displays relevant United Nations Sustainable Development Goals (SDGs) icons such as:
-  - Clean Water & Sanitation (Goal 6)
-  - Affordable & Clean Energy (Goal 7)
-  - Responsible Consumption & Production (Goal 12)
-  - Climate Action (Goal 13)
-  - Life Below Water (Goal 14)
-  - Life on Land (Goal 15)
-- **Stunning UI**: Responsive, fully custom dark-mode theme built in Streamlit.
+The training code builds a MobileNetV2 transfer-learning classifier with global average pooling, a dense layer, dropout and a six-class softmax head. The supplied training code keeps the backbone frozen; true fine-tuning is a future improvement.
 
----
+## 4. Technologies
+Python, TensorFlow/Keras, MobileNetV2, NumPy, Pillow and Streamlit.
 
-## Project Structure
+## 5. Implementation and reproducibility
 
-```text
-Garbage-Classifier/
-├── artifacts/
-│   └── models/
-│       └── garbage_classifier.h5  # Trained classification model
-├── assets/
-│   └── sdg/                       # United Nations SDG icons
-├── src/
-│   ├── data/
-│   │   └── preprocess.py          # Data preprocessing scripts
-│   ├── inference/
-│   │   └── app.py                 # Streamlit UI implementation
-│   └── models/
-│       └── train.py               # Model training script
-├── README.md                      # Documentation
-├── requirements.txt               # Application dependencies
-└── how to run.txt                 # Quickstart guide
-```
+### Run inference locally
 
----
-
-## Installation & Setup
-
-### 1. Prerequisite
-Ensure you have Python 3.8+ installed on your system.
-
-### 2. Clone the Repository
 ```bash
 git clone https://github.com/Ullas08/ClassifAI.git
 cd ClassifAI
-```
-
-### 3. Install Dependencies
-It is recommended to use a virtual environment:
-```bash
-# Create a virtual environment
 python -m venv .venv
-
-# Activate the virtual environment
-# On Windows:
-.venv\Scripts\activate
-# On macOS/Linux:
+# Linux / macOS
 source .venv/bin/activate
-
-# Install required packages
+# Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-### 4. Run the Streamlit Application
-Start the interactive application locally:
-```bash
 streamlit run src/inference/app.py
 ```
 
----
+The inference application expects `artifacts/models/garbage_classifier.h5` and SDG images under `assets/sdg/`.
 
-## SDG & Environmental Impact Reference
+### Training from a supplied dataset
+The preprocessing module loads an image dataset with a reproducible 80/20 split and the same six-class order and normalization used by inference. Supply your own legally authorized dataset with one subdirectory per class:
 
-| Waste Class | Associated SDGs | Key Ecological Insight |
-| :--- | :--- | :--- |
-| **Plastic** | SDG 6, 12, 14 | PET bottle production emits ~2.1-3.5 kg CO₂/kg. Recycling saves up to 60% emissions and prevents ocean contamination. |
-| **Paper** | SDG 12, 13, 15 | Virgin paper produces ~2.5 kg CO₂/kg. Recycling reduces landfill methane emissions and preserves global forests. |
-| **Glass** | SDG 12, 13 | Glass is 100% infinitely recyclable. Recycled glass requires lower melting temperatures, saving energy and carbon. |
-| **Metal** | SDG 7, 12, 13 | Virgin aluminum emits ~10-13 kg CO₂/kg. Recycling uses 95% less energy and produces less than 1 kg CO₂/kg. |
-| **Cardboard**| SDG 12, 15 | Recycling cardboard reduces deforestation and cuts production carbon footprint in half. |
-| **Trash** | SDG 7, 12 | General mixed landfill trash decays to produce methane. Proper sorting is crucial for reducing planetary impact. |
+```text
+data/
+  cardboard/
+  glass/
+  metal/
+  paper/
+  plastic/
+  trash/
+```
 
----
+Set the optional environment variable `CLASSIFAI_DATASET_DIR` to a different dataset location. To train from the repository root, run:
 
-## License
-This project is open-source. Feel free to contribute or adapt it for local community recycling projects!
+```bash
+python -m src.models.train
+```
+
+Training writes a model artifact to `artifacts/models/garbage_classifier.h5`. Preserve the existing artifact before retraining if it is needed for comparison. The new preprocessing module has not been executed against the original training dataset in this documentation update.
+
+## 6. Results and environmental interpretation
+The application source implements a six-class prediction interface, image upload, confidence display and SDG mapping. No independent held-out test results, confusion matrix, training history or validated accuracy figure are currently documented in this repository. The displayed confidence score is not a measured model accuracy.
+
+| Predicted category | SDGs shown in the app |
+| --- | --- |
+| Cardboard | 12, 15 |
+| Glass | 12, 13 |
+| Metal | 7, 12, 13 |
+| Paper | 12, 13, 15 |
+| Plastic | 6, 12, 14 |
+| Trash | 7, 12 |
+
+The environmental impact estimates displayed in the app are illustrative, not project-measured emissions. They should be paired with traceable life-cycle assessment sources before being used for quantitative conclusions.
+
+## 7. Limitations and next steps
+- Document dataset source, license, class counts, split strategy and model artifact provenance.
+- Evaluate on held-out images and report per-class precision, recall, F1, confusion matrix and accuracy.
+- Test real-world variability in lighting, backgrounds and mixed-material waste; include an uncertainty or unknown-category option.
+- Cite reliable environmental-impact sources and account for differences by material and location.
+- Add automated inference tests and a recorded demonstration after successfully running the application.
+
+## 8. Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `artifacts/models/` | Trained classifier artifact |
+| `assets/sdg/` | SDG icon assets |
+| `src/data/preprocess.py` | Dataset loading and image preparation |
+| `src/models/train.py` | Model definition and training |
+| `src/inference/app.py` | Streamlit inference interface |
+| `requirements.txt` | Dependencies |
+
+## 9. References
+- [MobileNetV2 (Keras documentation)](https://keras.io/api/applications/mobilenet/)
+- [United Nations Sustainable Development Goals](https://sdgs.un.org/goals)
+
+License: no explicit license file was identified in this repository. Confirm usage and redistribution rights before reusing code, data or model artifacts.

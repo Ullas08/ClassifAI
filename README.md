@@ -99,6 +99,18 @@ Run `python smoke_test.py` from the repository root. The Streamlit app startup a
 
 This is a functional inference smoke test, not classification accuracy. A documented, independently labeled dataset is still needed to measure accuracy, precision, recall and F1.
 
+### External benchmark evaluation (prepared, not run)
+
+A candidate academic benchmark is [RealWaste (UCI)](https://archive.ics.uci.edu/dataset/908/realwaste), Single, Iranmanesh and Raad (2023), DOI: [10.24432/C5SS4G](https://doi.org/10.24432/C5SS4G). The evaluator maps Cardboard, Glass, Metal, Paper, Plastic and Miscellaneous Trash to the app's six classes; the remaining three RealWaste classes are excluded. Dataset source: [authors' repository](https://github.com/sam-single/realwaste). UCI and the authors' repository list different license terms; review both and follow the stricter noncommercial terms for academic testing until clarified. Images are not redistributed here.
+
+Download and extract the dataset locally, then point the evaluator to the directory containing those six source class folders:
+
+```bash
+python evaluate.py --dataset /path/to/RealWaste --layout realwaste --output evaluation_results.json
+```
+
+The script preserves the saved weights, uses the application input preprocessing, and reports accuracy, per-class precision/recall/F1, macro F1, and a labeled confusion matrix. A local logic test with simulated predictions passed; no real benchmark inference has yet been run. The original model training dataset is undocumented, so train/test overlap cannot be ruled out. Do not describe this as independently measured accuracy until the real benchmark is evaluated and its provenance assessed.
+
 ## 7. Limitations and next steps
 - Document dataset source, license, class counts, split strategy and model artifact provenance.
 - Evaluate on held-out images and report per-class precision, recall, F1, confusion matrix and accuracy.
